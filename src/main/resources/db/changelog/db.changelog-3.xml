@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="3-create-rocket_projection-table" author="Melad Basilius">
+        <createTable tableName="rocket_projection">
+            <column name="channel" type="uuid" >
+                <constraints primaryKey="true" />
+            </column>
+
+            <column name="type" type="varchar(100)" />
+            <column name="mission" type="varchar(255)"/>
+            <column name="speed" type="bigint"/>
+            <column name="status" type="varchar(255)"/>
+            <column name="reason" type="varchar(255)"/>
+
+            <column name="last_processed_message" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="updated_at" type="timestamp" defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+</databaseChangeLog>
